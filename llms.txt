@@ -25,7 +25,7 @@
 
 - [Головна](https://kinezis.com.ua/)
 - [Каталог обладнання](https://kinezis.com.ua/catalog)
-- [Блог про реабілітацію](https://kinezis.com.ua/blog) — 190+ статей
+- [Блог про реабілітацію](https://kinezis.com.ua/blog) — 200+ статей
 - [Реалізовані проєкти (кейси)](https://kinezis.com.ua/cases)
 - [Про компанію](https://kinezis.com.ua/about)
 - [Контакти](https://kinezis.com.ua/contacts)
@@ -122,6 +122,7 @@
 - [Тендинопатія: ексцентричні, ізометричні й повільні силові вправи — що обрати при болі в сухожилку](https://kinezis.com.ua/blog/tendinopathy-loading-exercises)
 - [Ковзанка без травм: розминка, вибір ковзанів, як безпечно падати](https://kinezis.com.ua/blog/ice-skating-injury-prevention)
 - [Тренування під час і після застуди чи грипу: правило шиї, повернення до навантажень](https://kinezis.com.ua/blog/exercise-after-cold-flu)
+- [Суглоби «крутить на погоду»: міф чи правда і що допомагає взимку](https://kinezis.com.ua/blog/weather-joint-pain-cold-season)
 
 ## Примітка
 
