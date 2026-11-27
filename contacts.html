@@ -290,11 +290,6 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   const product = document.getElementById('fproduct').value;
   const message = document.getElementById('fmessage').value.trim();
 
-  // GA event
-  if (typeof gtag !== 'undefined') {
-    gtag('event', 'generate_lead', { event_category: 'contact_form', event_label: product || 'no_product' });
-  }
-
   // Send to Railway bot endpoint
   const FORM_ENDPOINT = 'https://kinezis-bot.nastiazaharina.workers.dev';
   if (FORM_ENDPOINT) {
@@ -306,8 +301,8 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     }).catch(() => {});
   }
 
-  // Redirect to thank-you page
-  window.location.href = 'thank-you.html';
+  // Redirect to thank-you page (саме там надсилається подія generate_lead)
+  window.location.href = 'thank-you.html' + (product ? '?product=' + encodeURIComponent(product) : '');
 });
 </script>
 </body>

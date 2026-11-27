@@ -57,29 +57,17 @@
 <script src="main.js"></script>
 <script type="module" src="auth.js"></script>
 <script>
-  // GA4 — purchase conversion event
-  if (typeof gtag !== 'undefined') {
-    // Зчитуємо товар з URL параметра ?product=... (якщо є)
-    var urlParams = new URLSearchParams(window.location.search);
-    var productName = urlParams.get('product') || 'Замовлення';
+  // GA4 — відправлена заявка. Оплати на сайті немає, тому purchase не надсилаємо.
+  // generate_lead надсилається тільки тут (для всіх форм сайту) і один раз:
+  // позначка в history.state зберігається після оновлення сторінки та повернення «назад».
+  if (typeof gtag !== 'undefined' && !(history.state && history.state.leadSent)) {
+    var leadParams = { 'currency': 'UAH', 'value': 0, 'lead_source': 'order_form' };
+    // Категорія товару з форми на «Контактах» (?product=...), якщо вибрана
+    var productName = new URLSearchParams(window.location.search).get('product');
+    if (productName) leadParams.event_label = productName;
 
-    // ✅ Основна подія — purchase (відстежується у GA4 як конверсія)
-    gtag('event', 'purchase', {
-      'transaction_id': 'order_' + Date.now(),
-      'currency': 'UAH',
-      'value': 0,           // реальна сума невідома до підтвердження — ставимо 0
-      'items': [{
-        'item_name': productName,
-        'item_category': 'Реабілітаційне обладнання'
-      }]
-    });
-
-    // ✅ Додаткова подія — generate_lead (для звіту по лідах)
-    gtag('event', 'generate_lead', {
-      'currency': 'UAH',
-      'value': 0,
-      'lead_source': 'order_form'
-    });
+    gtag('event', 'generate_lead', leadParams);
+    history.replaceState({ leadSent: true }, '');
 
     // Google Ads конверсія — розкоментуйте і вставте свій ID після запуску кампаній:
     // gtag('event', 'conversion', {
