@@ -156,7 +156,7 @@ ul { list-style: none; }
   display: inline-block;
   padding: 5px 14px;
   background: var(--teal-light);
-  color: var(--teal);
+  color: var(--teal-dark);
   border-radius: 50px;
   font-size: 13px;
   font-weight: 600;
@@ -269,7 +269,7 @@ ul { list-style: none; }
 .why__card:hover { border-color: var(--teal); box-shadow: var(--shadow-md); transform: translateY(-4px); }
 .why__icon { font-size: 36px; margin-bottom: 16px; text-align: center; }
 .why__card h3 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
-.why__card p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+.why__card p { font-size: 15px; color: var(--body); line-height: 1.6; }
 
 /* ---- CATEGORIES ---- */
 .categories__grid {
@@ -501,11 +501,11 @@ ul { list-style: none; }
 }
 .footer__social a:hover { background: var(--teal); }
 .footer__nav { display: flex; flex-direction: column; }
-.footer__nav h4 { font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+.footer__nav h4, .footer__nav h3 { font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
 .footer__nav a { font-size: 14px; color: rgba(255,255,255,.6); padding: 4px 0; transition: var(--transition); }
 .footer__nav a:hover { color: #fff; }
 .footer__contact { display: flex; flex-direction: column; }
-.footer__contact h4 { font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
+.footer__contact h4, .footer__contact h3 { font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 16px; }
 .footer__contact a { font-size: 14px; color: rgba(255,255,255,.6); padding: 4px 0; transition: var(--transition); }
 .footer__contact a:hover { color: #fff; }
 .footer__bottom {

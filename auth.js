@@ -3,26 +3,40 @@
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, collection, addDoc, serverTimestamp, updateDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import { FIREBASE_CONFIG } from './firebase-config.js';
 
 const app = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
-const db = getFirestore(app);
+
+// База даних (Firestore, ~100 КБ) завантажується лише для тих, хто ввійшов в акаунт:
+// звичайним відвідувачам вона не потрібна й тільки сповільнює сторінку.
+let storePromise = null;
+function loadStore() {
+  if (!storePromise) {
+    storePromise = import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js')
+      .then(fs => {
+        const db = fs.getFirestore(app);
+        window.__kinezisDb = db;
+        return { fs, db };
+      })
+      .catch(e => { storePromise = null; throw e; });
+  }
+  return storePromise;
+}
 
 // Make db and auth available globally for other scripts
 window.__kinezisAuth = auth;
-window.__kinezisDb = db;
 
 onAuthStateChanged(auth, async user => {
   injectHeaderBtn(user);
   window.__kinezisUser = user || null;
   if (user) {
-    const ref = doc(db, 'users', user.uid);
-    const snap = await getDoc(ref);
+    const { fs, db } = await loadStore();
+    const ref = fs.doc(db, 'users', user.uid);
+    const snap = await fs.getDoc(ref);
     const update = { email: user.email };
     if (user.displayName && (!snap.exists() || !snap.data().name)) update.name = user.displayName;
-    await setDoc(ref, update, { merge: true });
+    await fs.setDoc(ref, update, { merge: true });
   }
 });
 
@@ -66,13 +80,14 @@ window.saveOrderToFirestore = async function(type, product, phone) {
   const user = window.__kinezisUser;
   if (!user) return;
   try {
-    await addDoc(collection(db, 'orders'), {
+    const { fs, db } = await loadStore();
+    await fs.addDoc(fs.collection(db, 'orders'), {
       userId: user.uid,
       type,           // 'callback' | 'telegram'
       product: product || '',
       phone: phone || '',
       status: 'new',
-      createdAt: serverTimestamp(),
+      createdAt: fs.serverTimestamp(),
     });
     // Points are added manually by admin after purchase confirmation
   } catch(e) {
@@ -87,8 +102,9 @@ window.toggleWishlist = async function(productId, btn) {
   if (!user) { window.location.href = 'login.html?next=' + encodeURIComponent(location.pathname + location.search); return; }
   if (btn) btn.disabled = true;
   try {
-    const ref = doc(db, 'users', user.uid);
-    const snap = await getDoc(ref);
+    const { fs, db } = await loadStore();
+    const ref = fs.doc(db, 'users', user.uid);
+    const snap = await fs.getDoc(ref);
     const list = (snap.exists() && snap.data().wishlist) ? [...snap.data().wishlist] : [];
     const idx = list.indexOf(productId);
     if (idx >= 0) {
@@ -98,7 +114,7 @@ window.toggleWishlist = async function(productId, btn) {
       list.push(productId);
       if (btn) { btn.textContent = '♥ Збережено'; btn.style.color = '#e53e3e'; }
     }
-    await setDoc(ref, { wishlist: list }, { merge: true });
+    await fs.setDoc(ref, { wishlist: list }, { merge: true });
   } catch(e) {
     console.error('Wishlist error:', e);
   } finally {
@@ -109,7 +125,8 @@ window.toggleWishlist = async function(productId, btn) {
 window.isInWishlist = async function(productId) {
   const user = window.__kinezisUser;
   if (!user) return false;
-  const snap = await getDoc(doc(db, 'users', user.uid));
+  const { fs, db } = await loadStore();
+  const snap = await fs.getDoc(fs.doc(db, 'users', user.uid));
   const list = (snap.exists() && snap.data().wishlist) ? snap.data().wishlist : [];
   return list.includes(productId);
 };
