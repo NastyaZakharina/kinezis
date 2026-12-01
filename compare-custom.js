@@ -82,13 +82,21 @@
   }
 
   function rowsFor(list) {
-    var rows = [['Ціна', list.map(function (p) { return formatPrice(p.price); })]];
+    var rows = [['Ціна', list.map(function (p) {
+      var s = trainerStacks(p.id, p.price);
+      return s ? 'від ' + formatPrice(s[40]) : formatPrice(p.price);
+    })]];
     if (cat === 'mtb') {
       var yes = function (v) { return v ? '✓ Є' : '—'; };
       var unknown = 'уточнюйте';
       var m = list.map(function (p) { return TRAINER_META[p.id]; });
       rows.push(['Кількість блоків', m.map(function (x) { return x.blocks ? String(x.blocks) : unknown; })]);
-      rows.push(['Макс. навантаження', m.map(function (x) { return x.maxLoad ? x.maxLoad + ' кг' : unknown; })]);
+      [40, 60, 80, 105].forEach(function (w) {
+        rows.push(['Стек ' + w + ' кг', list.map(function (p) {
+          var s = trainerStacks(p.id, p.price);
+          return s ? formatPrice(s[w]) : unknown;
+        })]);
+      });
       rows.push(['Профіль рами', m.map(function (x) { return x.profile || unknown; })]);
       rows.push(['Регульований блок', m.map(function (x) { return yes(x.adj); })]);
       rows.push(['Шведська стінка', m.map(function (x) { return yes(x.wall); })]);
@@ -140,7 +148,7 @@
       tbody.appendChild(r);
     });
     table.appendChild(tbody); wrap.appendChild(table); out.appendChild(wrap);
-    out.appendChild(el('p', 'cmp__note', 'Жовтим позначено відмінності. «—» — функція не зазначена в каталозі для цієї моделі. Ціни — за базову комплектацію.'));
+    out.appendChild(el('p', 'cmp__note', 'Жовтим позначено відмінності. «—» — функція не зазначена в каталозі для цієї моделі. Ціни — за прайсом; інша висота, колір і крок вантажу — за доплату.'));
   }
 
   function saveUrl() {

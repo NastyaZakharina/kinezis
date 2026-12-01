@@ -1375,3 +1375,12 @@ ul { list-style: none; }
 /* long Ukrainian words in big headings must never push the page wider than the screen */
 h1, h2 { overflow-wrap: break-word; }
 @media (max-width: 360px) { .about-hero h1 { font-size: clamp(22px, 7.4vw, 30px); } }
+
+/* Ціни за стеком вантажів на сторінках тренажерів */
+.stack-prices { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 20px; background: var(--bg-tint); }
+.stack-prices__title { font-weight: 700; font-size: 14px; color: var(--dark); margin-bottom: 8px; }
+.stack-prices table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.stack-prices th, .stack-prices td { padding: 6px 0; border-bottom: 1px solid var(--border); text-align: left; font-weight: 500; }
+.stack-prices td { text-align: right; color: var(--dark); white-space: nowrap; }
+.stack-prices tr.is-current th, .stack-prices tr.is-current td { font-weight: 700; color: var(--teal-dark); }
+.stack-prices__note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }

@@ -280,3 +280,30 @@ document.addEventListener('DOMContentLoaded', function() {
   setTimeout(show, PROMO.delayMs);
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
+
+/* Ціни за стеком вантажів на сторінках тренажерів (дані — trainers.js, прайс).
+   Ціна вгорі сторінки та в кошику — за стек 105 кг. */
+(function () {
+  var m = location.pathname.match(/^\/products\/([a-z0-9-]+?)(\.html)?\/?$/);
+  var anchor = document.querySelector('.product-info__price-block');
+  if (!m || !anchor) return;
+  var id = m[1];
+  var script = document.createElement('script');
+  script.src = '/trainers.js';
+  script.onload = function () {
+    var priceEl = anchor.querySelector('.product-info__price');
+    var shown = priceEl ? Number(priceEl.textContent.replace(/\D/g, '')) : 0;
+    var stacks = window.trainerStacks && window.trainerStacks(id, shown);
+    if (!stacks) return;
+    var box = document.createElement('div');
+    box.className = 'stack-prices';
+    var rows = [40, 60, 80, 105].map(function (w) {
+      return '<tr' + (w === 105 ? ' class="is-current"' : '') + '><th scope="row">Стек ' + w + ' кг</th><td>' +
+        stacks[w].toLocaleString('uk-UA') + ' грн</td></tr>';
+    }).join('');
+    box.innerHTML = '<p class="stack-prices__title">Ціна залежить від стека вантажів</p><table>' + rows + '</table>' +
+      '<p class="stack-prices__note">Ціна вгорі та в кошику — за стек 105 кг. Потрібен інший стек — вкажіть це в коментарі до заявки або напишіть менеджеру.</p>';
+    anchor.insertAdjacentElement('afterend', box);
+  };
+  document.head.appendChild(script);
+})();

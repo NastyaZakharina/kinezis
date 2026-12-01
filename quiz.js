@@ -16,7 +16,17 @@
       ['35000', 'До 35 000 грн'], ['70000', 'До 70 000 грн'], ['any', 'Понад 70 000 грн або ще не визначились']] }
   ];
 
-  /* Повертає { items: [{id, product, meta}], notices: [] }.
+  var STACKS = [40, 60, 80, 105];
+  /* Ціна під потрібне навантаження: найменший достатній стек. Якщо навантаження невідоме — «від». */
+  function costFor(product, meta, need) {
+    var s = meta.stacks && meta.stacks[105] === product.price ? meta.stacks : null;
+    if (!s) return { price: product.price, stack: null, from: false };
+    if (!need) return { price: s[40], stack: 40, from: true };
+    var k = STACKS.filter(function (w) { return w >= need; })[0] || 105;
+    return { price: s[k], stack: k, from: false };
+  }
+
+  /* Повертає { items: [{id, product, meta, cost}], notices: [] }.
      Якщо точного збігу немає, умови послаблюються по черзі, і про це ЗАВЖДИ є повідомлення. */
   function recommend(a, products, META) {
     var need = a.load === '60' ? 60 : a.load === '80' ? 80 : a.load === 'over' ? 81 : 0;
@@ -26,7 +36,7 @@
     var wantsFrame = a.extra === 'wall' || a.extra === 'susp';
 
     var all = products.filter(function (p) { return META[p.id]; })
-      .map(function (p) { return { id: p.id, product: p, meta: META[p.id] }; });
+      .map(function (p) { return { id: p.id, product: p, meta: META[p.id], cost: costFor(p, META[p.id], need) }; });
 
     var tests = {
       blocks: function (m) {
@@ -61,7 +71,7 @@
       if (homey.length) found = homey;
     }
 
-    function price(x) { return x.product.price; }
+    function price(x) { return x.cost.price; }
     found.sort(function (x, y) {
       // Для кабінету й центру спершу посилений профіль 60×60, далі — за ціною.
       if (a.place !== 'home') {
@@ -177,10 +187,12 @@
       var img = el('img'); img.src = p.image; img.alt = p.name; img.loading = 'lazy'; card.appendChild(img);
       var body = el('div', 'quiz__card-body');
       body.appendChild(el('h3', '', p.name));
-      body.appendChild(el('p', 'quiz__price', formatPrice(p.price)));
+      var cost = x.cost;
+      var priceText = (cost.from ? 'від ' : '') + formatPrice(cost.price);
+      body.appendChild(el('p', 'quiz__price', priceText));
       var ul = el('ul');
       [m.blocks ? 'Блоків: ' + m.blocks : 'Кількість блоків уточнить менеджер',
-       m.maxLoad ? 'Навантаження: до ' + m.maxLoad + ' кг' : 'Навантаження уточнить менеджер',
+       cost.stack ? (cost.from ? 'Стек на вибір: 40, 60, 80 або 105 кг' : 'Ціна за стек ' + cost.stack + ' кг') : 'Стек вантажів уточнить менеджер',
        m.profile ? 'Профіль: ' + m.profile : '',
        m.adj ? 'Регульований блок' : '',
        m.wall ? 'Шведська стінка' : '',
@@ -189,14 +201,14 @@
       body.appendChild(ul);
       var ask = el('button', 'btn btn--primary btn--full', 'Отримати консультацію');
       ask.type = 'button';
-      ask.addEventListener('click', function () { requestConsultation(p.name); });
+      ask.addEventListener('click', function () { requestConsultation(p.name + ' — ' + priceText + (cost.stack && !cost.from ? ', стек ' + cost.stack + ' кг' : '')); });
       body.appendChild(ask);
       var more = el('a', 'btn btn--outline btn--full', 'Детальніше про модель');
       more.href = 'products/' + p.id; body.appendChild(more);
       card.appendChild(body); grid.appendChild(card);
     });
     box.appendChild(grid);
-    box.appendChild(el('p', 'quiz__hint', 'Це попередній підбір за характеристиками з каталогу. Ціни — за базову комплектацію; аксесуари та інші варіанти уточнює менеджер.'));
+    box.appendChild(el('p', 'quiz__hint', 'Це попередній підбір за характеристиками з каталогу. Ціни — за прайсом. Інша висота, колір, крок вантажу та аксесуари — за доплату, суму уточнює менеджер.'));
     var actions = el('div', 'quiz__actions');
     var cmp = el('a', 'btn btn--outline', 'Порівняти ці моделі');
     cmp.href = 'compare?m=' + r.items.map(function (x) { return x.id; }).join(',') + '#custom-compare';
