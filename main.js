@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (!m || !anchor) return;
   var id = m[1];
   var script = document.createElement('script');
-  script.src = '/trainers.js';
+  script.src = '/trainers.js?v=2';
   script.onload = function () {
     var priceEl = anchor.querySelector('.product-info__price');
     var shown = priceEl ? Number(priceEl.textContent.replace(/\D/g, '')) : 0;
