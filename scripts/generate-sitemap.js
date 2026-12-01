@@ -29,6 +29,8 @@ const staticPages = [
   ['/contacts',     'contacts.html',       '0.6', 'monthly'],
   ['/cases',        'cases.html',          '0.7', 'monthly'],
   ['/compare',      'compare.html',        '0.5', 'monthly'],
+  ['/pidbir',       'pidbir.html',         '0.7', 'monthly'],
+  ['/karta-tila',   'karta-tila.html',     '0.6', 'weekly'],
   ['/certificates', 'certificates.html',   '0.5', 'monthly'],
   ['/return-policy','return-policy.html',  '0.3', 'yearly'],
   ['/privacy-policy','privacy-policy.html','0.3', 'yearly'],

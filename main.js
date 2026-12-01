@@ -210,16 +210,16 @@ document.addEventListener('DOMContentLoaded', function() {
 (function () {
   var PROMO = {
     title: 'Не знаєте, який тренажер обрати?',
-    text: 'Безкоштовно підберемо під ваш діагноз і бюджет. Напишіть нам у Telegram, відповімо в робочий час.',
-    button: 'Отримати підбір',
-    href: 'https://t.me/Kineziss_bot',
+    text: 'Дайте відповідь на 5 запитань і побачите моделі з цінами, які відповідають вашим умовам.',
+    button: 'Підібрати тренажер',
+    href: '/pidbir',
     delayMs: 20000,
     hideDaysClosed: 14,
     hideDaysClicked: 30
   };
   var KEY = 'kz_promo_hidden_until';
   var path = location.pathname;
-  if (/^\/(admin|cabinet|login|thank-you)(\.html)?\/?$/.test(path)) return;
+  if (/^\/(admin|cabinet|login|thank-you|pidbir)(\.html)?\/?$/.test(path)) return;
   var force = /[?&]promo=1\b/.test(location.search);
 
   function store(get, val) {
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function() {
       '<button type="button" class="promo-banner__close" aria-label="Закрити">&times;</button>' +
       '<strong class="promo-banner__title"></strong>' +
       '<p class="promo-banner__text"></p>' +
-      '<a class="btn btn--primary promo-banner__btn" target="_blank" rel="noopener"></a>';
+      '<a class="btn btn--primary promo-banner__btn"></a>';
     el.querySelector('.promo-banner__title').textContent = PROMO.title;
     el.querySelector('.promo-banner__text').textContent = PROMO.text;
     var a = el.querySelector('.promo-banner__btn');

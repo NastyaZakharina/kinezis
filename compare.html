@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700&display=optional" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="interactive.css"/>
 <style>
 .page-hero h1 { color:#fff; }
 .page-hero p { color:rgba(255,255,255,.82); }
@@ -82,6 +83,8 @@
         <li><strong>Профіль 60×60 мм</strong> — посилений, для щоденної роботи; <strong>40×40 мм</strong> — легша й дешевша версія для дому.</li>
       </ul>
     </div>
+
+    <p style="text-align:center;margin:0 0 32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="#custom-compare" class="btn btn--primary">Порівняти вибрані мною моделі ↓</a><a href="pidbir" class="btn btn--outline">Не знаю, що вибрати</a></p>
 
     <!-- Картки моделей -->
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px">
@@ -242,6 +245,15 @@
     </table>
     </div>
 
+    <!-- Порівняння на вибір -->
+    <div id="custom-compare" class="cmp">
+      <h2>Порівняйте свої моделі</h2>
+      <p class="cmp__lead">Виберіть дві або три моделі — таблиця складеться з даних каталогу</p>
+      <div class="cmp__tabs" role="group" aria-label="Категорія"></div>
+      <div class="cmp__picks"></div>
+      <div class="cmp__out" aria-live="polite"></div>
+    </div>
+
     <!-- Кому що підходить -->
     <h2 style="text-align:center;margin:56px 0 32px">Кому що підходить?</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
@@ -297,6 +309,9 @@
   <div class="footer__bottom"><div class="container"><span>© 2026 Кінезіс. Усі права захищені.</span><span style="display:flex;gap:16px;align-items:center"><a href="privacy-policy" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:13px">Політика конфіденційності</a><a href="return-policy" style="color:rgba(255,255,255,.6);text-decoration:none;font-size:13px">Повернення</a><span>Зроблено в Україні 🇺🇦</span></span></div>
   <div class="footer__credit">Сайт створено: <a href="https://zakharina.agency/" target="_blank" rel="noopener">zakharina.agency</a></div></div>
 </footer>
+<script src="data.js"></script>
 <script src="main.js"></script>
+<script src="trainers.js"></script>
+<script src="compare-custom.js"></script>
 </body>
 </html>

@@ -1,0 +1,83 @@
+/* Стилі інтерактивних блоків: квіз, порівняння на вибір, карта тіла */
+
+/* ---- Квіз ---- */
+.quiz { max-width: 960px; margin: 0 auto; scroll-margin-top: 100px; }
+.quiz__step { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.quiz__bar { height: 6px; background: var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 28px; }
+.quiz__bar span { display: block; height: 100%; background: var(--teal); transition: width .3s; }
+.quiz__title { font-size: clamp(20px, 3.4vw, 28px); color: var(--dark); margin-bottom: 8px; }
+.quiz__title:focus { outline: none; }
+.quiz__hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.quiz__options { display: grid; gap: 12px; margin-top: 24px; }
+.quiz__option { text-align: left; font: inherit; font-size: 16px; color: var(--dark); background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px 20px; cursor: pointer; transition: var(--transition); }
+.quiz__option:hover, .quiz__option.is-selected { border-color: var(--teal); background: var(--teal-light); }
+.quiz__back { font: inherit; font-size: 14px; color: var(--teal); background: none; border: 0; padding: 12px 0; margin-top: 12px; cursor: pointer; }
+.quiz__notice { background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 10px; padding: 12px 16px; margin: 12px 0; font-size: 14px; color: var(--dark); }
+.quiz__results { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 24px 0 8px; }
+.quiz__card { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.quiz__card img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; }
+.quiz__card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.quiz__card h3 { font-size: 16px; color: var(--dark); line-height: 1.4; }
+.quiz__price { font-size: 20px; font-weight: 700; color: var(--teal); }
+.quiz__card ul { list-style: disc; padding-left: 18px; font-size: 14px; flex: 1; }
+.quiz__card .btn { white-space: normal; text-align: center; }
+.quiz__actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 16px; }
+.quiz__actions .quiz__back { margin-top: 0; }
+
+/* ---- Порівняння на вибір ---- */
+.cmp { margin: 56px 0; scroll-margin-top: 100px; }
+.cmp h2 { text-align: center; margin-bottom: 8px; }
+.cmp__lead { text-align: center; color: var(--muted); margin-bottom: 24px; }
+.cmp__tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+.cmp__tab { font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 40px; border: 1.5px solid var(--border); background: #fff; color: var(--dark); cursor: pointer; }
+.cmp__tab.is-active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.cmp__picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.cmp__pick span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.cmp__pick select { width: 100%; font: inherit; font-size: 15px; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: #fff; color: var(--dark); }
+.cmp__scroll { overflow-x: auto; }
+.cmp__table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 480px; }
+.cmp__table--3 { min-width: 640px; }
+.cmp__table th, .cmp__table td { border-bottom: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top; font-size: 14px; overflow-wrap: break-word; }
+.cmp__table thead th { background: var(--bg-tint); }
+.cmp__table thead img { width: 100%; max-width: 180px; aspect-ratio: 4/3; object-fit: contain; border-radius: 10px; margin-bottom: 8px; background: #fff; }
+.cmp__table thead a { color: var(--dark); font-weight: 700; display: block; }
+.cmp__table thead a:hover { color: var(--teal); }
+.cmp__table .cmp__feature { width: 150px; color: var(--muted); font-weight: 600; }
+.cmp__diff td { background: #fffbeb; }
+/* Назви рядків лишаються на місці, коли таблицю прокручують убік */
+.cmp__table .cmp__feature { position: sticky; left: 0; z-index: 1; background: #fff; }
+.cmp__table thead .cmp__feature { background: var(--bg-tint); }
+.cmp__note, .cmp__empty { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+/* ---- Карта тіла ---- */
+.bm { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
+.bm__figure { background: var(--bg-tint); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.bm__figure svg { display: block; width: 100%; max-width: 260px; margin: 0 auto; height: auto; }
+.bm__body { fill: #cfe3e3; }
+.bm__spot { cursor: pointer; }
+.bm__spot circle { fill: #fff; stroke: var(--teal); stroke-width: 3; transition: fill .2s; }
+.bm__spot:hover circle, .bm__spot.is-active circle { fill: var(--orange); stroke: #fff; }
+.bm__spot:focus { outline: none; }
+.bm__spot:focus-visible circle { stroke: var(--dark); stroke-width: 4; }
+.bm__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.bm__chip { font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 40px; border: 1.5px solid var(--border); background: #fff; color: var(--dark); cursor: pointer; }
+.bm__chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.bm__title { font-size: 20px; color: var(--dark); margin-bottom: 16px; scroll-margin-top: 90px; }
+.bm__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.bm__item { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; background: #fff; display: block; }
+.bm__item:hover { border-color: var(--teal); box-shadow: var(--shadow-md); }
+.bm__item strong { display: block; color: var(--dark); font-size: 15px; line-height: 1.4; margin-bottom: 6px; }
+.bm__item span { font-size: 13px; color: var(--muted); line-height: 1.5; display: block; }
+.bm__more { margin-top: 20px; }
+.bm__more[hidden] { display: none; }
+
+@media (max-width: 860px) {
+  .bm { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 700px) {
+  .cmp__picks { grid-template-columns: minmax(0, 1fr); }
+  .cmp__table { min-width: 0; }
+  .cmp__table--3 { min-width: 500px; }
+  .cmp__table .cmp__feature { width: 104px; font-size: 12px; hyphens: auto; }
+  .cmp__table th, .cmp__table td { padding: 10px 7px; font-size: 13px; }
+}
