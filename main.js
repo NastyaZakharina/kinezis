@@ -307,3 +307,12 @@ document.addEventListener('DOMContentLoaded', function() {
   };
   document.head.appendChild(script);
 })();
+
+/* Посилання «catalog?cat=…» (сторінки товарів, статті) ведуть на окремі сторінки категорій. */
+(function () {
+  var map = { mtb: '/trenazhery-mtb', massage: '/masazhni-stoly', benches: '/reabilitatsiini-lavky', stairs: '/brusy-ta-skhody', accessories: '/aksesuary-mtb' };
+  document.querySelectorAll('a[href*="catalog"][href*="?cat="]').forEach(function (a) {
+    var m = a.getAttribute('href').match(/catalog(?:\.html)?\?cat=([a-z]+)$/);
+    if (m && map[m[1]]) a.setAttribute('href', map[m[1]]);
+  });
+})();
