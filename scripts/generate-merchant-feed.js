@@ -55,8 +55,6 @@ const additionalImages = {
   'massage2':      ['images/towari/mtb-051.jpg'],
   'bars1':         ['images/towari/mtb-018.jpeg'],
   'bars-mtb018':   ['images/towari/mtb-016.jpeg'],
-  'mtv070':        ['images/towari/kzs013shl_mtb-3-scaled.jpeg'],
-  'mtv070-1':      ['images/towari/mtv-070.jpeg'],
   'bench-roman':   ['images/towari/svs-113-scaled.jpeg'],
   'bench-svs113':  ['images/towari/svs-112-scaled.jpeg'],
   'hyperext1':     ['images/towari/sw300.jpeg'],
