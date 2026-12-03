@@ -1638,4 +1638,10 @@
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://kinezis.com.ua/blog/power-outage-winter-movement-safety</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
