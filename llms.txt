@@ -32,7 +32,7 @@
 
 - [Головна](https://kinezis.com.ua/)
 - [Каталог обладнання](https://kinezis.com.ua/catalog)
-- [Блог про реабілітацію](https://kinezis.com.ua/blog) — 200+ статей
+- [Блог про реабілітацію](https://kinezis.com.ua/blog) — 210+ статей
 - [Реалізовані проєкти (кейси)](https://kinezis.com.ua/cases)
 - [Про компанію](https://kinezis.com.ua/about)
 - [Контакти](https://kinezis.com.ua/contacts)
@@ -139,6 +139,7 @@
 - [Відключення світла взимку: рух, тепло й безпека на сходах](https://kinezis.com.ua/blog/power-outage-winter-movement-safety)
 - [Санчата й тюбінг без травм: вибір гірки, посадка, гальмування, невідкладні ознаки](https://kinezis.com.ua/blog/sledding-tubing-injury-prevention)
 - [Зимові свята без болю в спині й шиї: застілля, диван, гаджети, сон у гостях, план руху на канікули, невідкладні ознаки](https://kinezis.com.ua/blog/holiday-sitting-back-neck-activity)
+- [«Продуло» шию чи спину: що відбувається, самодопомога й невідкладні ознаки](https://kinezis.com.ua/blog/stiff-neck-back-cold-draft)
 
 ## Примітка
 
