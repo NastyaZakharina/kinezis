@@ -41,6 +41,17 @@ def P(pid):
 def F(n):
     return f'{n:,}'.replace(',', ' ')
 
+_trainers = open('trainers.js', encoding='utf-8').read()
+def PRICE(pid):
+    """Price label like on the product page: 'від <40 кг стек>' for trainers whose stacks match data.js, else the data.js price."""
+    p = P(pid)
+    m = re.search(r"'%s':\s*\{[^}]*stacks:\s*\{([^}]*)\}" % re.escape(pid), _trainers)
+    if m:
+        stacks = {int(k): int(v) for k, v in re.findall(r'(\d+):\s*(\d+)', m.group(1))}
+        if stacks.get(105) == p:
+            return f'від {F(min(stacks.values()))} грн'
+    return f'{F(p)} грн'
+
 def _field(pid, name):
     m = re.search(r"id: '%s',.*?\n    %s: '((?:[^'\\]|\\.)*)'," % (re.escape(pid), name), _data, flags=re.S)
     return m.group(1).replace("\\'", "'")
@@ -59,7 +70,7 @@ def SHOP(items):
             f'style="width:88px;height:88px;object-fit:cover;border-radius:8px;flex-shrink:0"/>'
             f'<span style="display:block"><strong style="display:block;line-height:1.35">{_field(pid, "name")}</strong>'
             f'<span style="display:block;font-size:14px;color:var(--muted);margin:4px 0;line-height:1.5">{why}</span>'
-            f'<span style="display:block;font-weight:700;color:var(--teal)">{F(P(pid))} грн · Детальніше →</span></span></a>')
+            f'<span style="display:block;font-weight:700;color:var(--teal)">{PRICE(pid)} · Детальніше →</span></span></a>')
     return (f'<div style="background:var(--teal-light);border-radius:16px;padding:24px 28px;margin:32px 0">'
             f'<strong style="display:block;margin-bottom:6px;font-size:18px">Обладнання для цих вправ удома</strong>'
             f'<p style="margin:0 0 16px;font-size:14px;color:var(--muted)">Виробляємо в Чернігові, доставляємо по Україні. '
