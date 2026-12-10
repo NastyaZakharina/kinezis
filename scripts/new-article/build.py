@@ -6,9 +6,9 @@ sitemap.xml entry, llms.txt line). Usage, from the repo root:
 
 `articles.py` must define ARTICLES = [dict(...)]  (see example_articles.py).
 Each dict needs: slug, title, h1, desc, ld, kw, crumb, label, read, answer[],
-body[], related[(slug, None)] x2, cta=(title, text), and for registration:
-tag, color, card_h, card_p, llms_title.
-Helpers available inside the articles file: RF, TEAL, AVOID, NOTE, ANSWER, T, P, F.
+body[], related[(slug, None)] x2, products[(product_id, why)] x1–3, cta=(title, text),
+and for registration: tag, color, card_h, card_p, llms_title.
+Helpers available inside the articles file: RF, TEAL, AVOID, NOTE, ANSWER, SHOP, T, P, F.
 """
 import json, re, os, sys, datetime, subprocess
 
@@ -40,6 +40,34 @@ def P(pid):
     return int(m.group(1))
 def F(n):
     return f'{n:,}'.replace(',', ' ')
+
+def _field(pid, name):
+    m = re.search(r"id: '%s',.*?\n    %s: '((?:[^'\\]|\\.)*)'," % (re.escape(pid), name), _data, flags=re.S)
+    return m.group(1).replace("\\'", "'")
+
+def SHOP(items):
+    """Product block: items = [(product_id, 'чому він підходить до вправ зі статті'), ...] (1–3).
+    Name, photo and price come from data.js, so they never go stale or get mistyped."""
+    assert 1 <= len(items) <= 3, 'products: 1–3 items'
+    cards = []
+    for pid, why in items:
+        assert os.path.exists(f'products/{pid}.html'), f'no product page products/{pid}.html'
+        cards.append(
+            f'<a href="../products/{pid}" style="display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--border);'
+            f'border-radius:12px;padding:14px;text-decoration:none;color:var(--dark)">'
+            f'<img src="../{_field(pid, "image")}" alt="{_field(pid, "name")}" loading="lazy" '
+            f'style="width:88px;height:88px;object-fit:cover;border-radius:8px;flex-shrink:0"/>'
+            f'<span style="display:block"><strong style="display:block;line-height:1.35">{_field(pid, "name")}</strong>'
+            f'<span style="display:block;font-size:14px;color:var(--muted);margin:4px 0;line-height:1.5">{why}</span>'
+            f'<span style="display:block;font-weight:700;color:var(--teal)">{F(P(pid))} грн · Детальніше →</span></span></a>')
+    return (f'<div style="background:var(--teal-light);border-radius:16px;padding:24px 28px;margin:32px 0">'
+            f'<strong style="display:block;margin-bottom:6px;font-size:18px">Обладнання для цих вправ удома</strong>'
+            f'<p style="margin:0 0 16px;font-size:14px;color:var(--muted)">Виробляємо в Чернігові, доставляємо по Україні. '
+            f'Ціни станом на {MONTH.lower()}; комплектацію й актуальну ціну уточнюйте на сторінці товару.</p>'
+            f'<div style="display:grid;gap:12px">{"".join(cards)}</div>'
+            f'<p style="margin:16px 0 0;font-size:14px">Не знаєте, що обрати? '
+            f'<a href="../pidbir" style="color:var(--teal);font-weight:600">Підберіть тренажер за 1 хвилину</a> або '
+            f'<a href="https://t.me/Kineziss_bot" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">напишіть нам у Telegram</a>.</p></div>')
 
 def RF(title, items, note=''):
     li = ''.join(f'<li>{i}</li>' for i in items)
@@ -86,7 +114,9 @@ def build(a):
         "publisher": {"@type": "Organization", "name": "Кінезіс", "url": "https://kinezis.com.ua",
                       "logo": {"@type": "ImageObject", "url": "https://kinezis.com.ua/logo.png"}},
         "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "inLanguage": "uk-UA"}, ensure_ascii=False, separators=(',', ':'))
-    body = '\n\n    '.join([ANSWER(*a['answer'])] + a['body'] + [DISCLAIMER])
+    assert a.get('products'), 'products=[(id, why), ...] is required: every article leads to 1–3 relevant products'
+    parts = a['body'][:-1] + [SHOP(a['products'])] + a['body'][-1:]
+    body = '\n\n    '.join([ANSWER(*a['answer'])] + parts + [DISCLAIMER])
     html = f'''{head_pre}<title>{a['title']} — Кінезіс</title>
 <meta name="description" content="{a['desc']}"/>
 <meta name="keywords" content="{a['kw']}"/>
@@ -135,7 +165,10 @@ def build(a):
       <h2>{a['cta'][0]}</h2>
       <p>{a['cta'][1]}</p>
     </div>
-    <a href="https://t.me/Kineziss_bot" target="_blank" rel="noopener" class="btn btn--white btn--lg">Написати в Telegram</a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="../products/{a['products'][0][0]}" class="btn btn--white btn--lg">Переглянути тренажер</a>
+      <a href="https://t.me/Kineziss_bot" target="_blank" rel="noopener" class="btn btn--outline btn--lg" style="border-color:#fff;color:#fff">Написати в Telegram</a>
+    </div>
   </div>
 </section>
 
