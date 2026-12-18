@@ -32,7 +32,7 @@
 
 - [Головна](https://kinezis.com.ua/)
 - [Каталог обладнання](https://kinezis.com.ua/catalog)
-- [Блог про реабілітацію](https://kinezis.com.ua/blog) — 210+ статей
+- [Блог про реабілітацію](https://kinezis.com.ua/blog) — 220+ статей
 - [Реалізовані проєкти (кейси)](https://kinezis.com.ua/cases)
 - [Про компанію](https://kinezis.com.ua/about)
 - [Контакти](https://kinezis.com.ua/contacts)
@@ -149,6 +149,7 @@
 - [Операція на ахілловому сухожиллі: етапи відновлення після шва чи ахілопластики](https://kinezis.com.ua/blog/achilles-tendon-surgery-recovery-stages)
 - [Болить усе тіло: можливі причини, коли це не страшно і коли до лікаря](https://kinezis.com.ua/blog/whole-body-aches-causes)
 - [Кор на блочному тренажері: жим Паллофа, тяга однією рукою і дроворуб](https://kinezis.com.ua/blog/cable-core-anti-rotation-pallof-press)
+- [Повернення до спорту після травми: тести сили, стрибків і рівноваги](https://kinezis.com.ua/blog/return-to-sport-after-injury-tests-criteria)
 
 ## Примітка
 
