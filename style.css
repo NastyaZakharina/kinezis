@@ -7,10 +7,11 @@
 
 :root {
   --teal: #3D7A7A;
+  --teal-rgb: 61,122,122;
   --teal-dark: #2c5c5c;
   --teal-light: #e8f3f3;
-  --orange: #C97B4B;
-  --orange-light: #f9ede3;
+  --orange: #3D7A7A;
+  --orange-light: #e8f3f3;
   --green: #8BC44A;
   --dark: #1e2c2c;
   --body: #4a5568;
@@ -20,8 +21,8 @@
   --bg-tint: #f7fafa;
   --radius: 12px;
   --radius-lg: 20px;
-  --shadow: 0 2px 12px rgba(61,122,122,.10);
-  --shadow-md: 0 8px 32px rgba(61,122,122,.14);
+  --shadow: 0 2px 12px rgba(var(--teal-rgb),.10);
+  --shadow-md: 0 8px 32px rgba(var(--teal-rgb),.14);
   --transition: .22s cubic-bezier(.4,0,.2,1);
   --max-w: 1200px;
 }
@@ -136,12 +137,12 @@ ul { list-style: none; }
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, #f0f8f8 0%, #fdf6f0 100%);
+  background: linear-gradient(135deg, var(--teal-light) 0%, var(--bg-tint) 100%);
 }
 .hero__bg {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(61,122,122,.07) 0%, transparent 70%),
-              radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,123,75,.06) 0%, transparent 60%);
+  background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(var(--teal-rgb),.07) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 60% at 20% 80%, rgba(var(--teal-rgb),.06) 0%, transparent 60%);
   pointer-events: none;
 }
 .hero__content {
@@ -206,14 +207,14 @@ ul { list-style: none; }
   width: auto;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 20px 60px rgba(61,122,122,.15));
+  filter: drop-shadow(0 20px 60px rgba(var(--teal-rgb),.15));
 }
 .hero__image::before {
   content: '';
   position: absolute;
   left: 0; top: 0; bottom: 0;
   width: 80px;
-  background: linear-gradient(to right, #f0f8f8, transparent);
+  background: linear-gradient(to right, var(--teal-light), transparent);
   z-index: 1;
   pointer-events: none;
 }
@@ -332,8 +333,8 @@ ul { list-style: none; }
 .product-card__footer { display: flex; flex-direction: column; gap: 12px; }
 .product-card__price { font-size: 22px; font-weight: 700; color: var(--dark); }
 .product-card__price span { font-size: 13px; font-weight: 400; color: var(--muted); display: block; }
-.product-card__actions { display: flex; gap: 8px; position: relative; z-index: 2; }
-.product-card__actions .btn { flex: 1; justify-content: center; }
+.product-card__actions { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 2; }
+.product-card__actions .btn { flex: 1 1 120px; justify-content: center; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
 /* Makes the whole card clickable (opens the product page) while keeping
    "В кошик" and "Детальніше" — both sit above it via .product-card__actions'
    z-index — independently clickable. */
@@ -439,7 +440,7 @@ ul { list-style: none; }
 .footer__logo { height: 44px; width: auto; margin-bottom: 16px; filter: brightness(0) invert(1); }
 .footer__logo-text { display: block; font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 16px; letter-spacing: -0.5px; }
 .hero__svg { width: 100%; max-width: 460px; height: auto; }
-.delivery-banner { background: #fff7ed; border-bottom: 1px solid #fed7aa; }
+.delivery-banner { background: var(--orange-light); border-bottom: 1px solid var(--border); }
 .delivery-banner__inner { display: flex; align-items: center; gap: 14px; padding: 14px 24px; }
 .delivery-banner__icon { font-size: 28px; flex-shrink: 0; }
 .delivery-banner__inner div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -470,7 +471,7 @@ ul { list-style: none; }
 /* "Коротка відповідь" / TL;DR block — extractable summary for search & AI answers */
 .answer-box {
   background: var(--teal-light);
-  border: 1px solid rgba(61,122,122,.25);
+  border: 1px solid rgba(var(--teal-rgb),.25);
   border-left: 4px solid var(--teal);
   border-radius: 14px;
   padding: 20px 24px;
@@ -976,11 +977,61 @@ ul { list-style: none; }
   transform: translateY(-3px);
 }
 
+/* Перший екран головної: текст і фото тренажера поруч */
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+.hero--split .hero__content { max-width: none; margin: 0; padding: 0; text-align: left; }
+.hero--split .hero__title { font-size: clamp(1.8rem, 3.2vw, 2.7rem); }
+.hero--split .hero__sub { margin-bottom: 20px; }
+.hero__price { font-size: 18px; color: var(--dark); margin-bottom: 20px; }
+.hero__price strong { font-family: 'Unbounded', sans-serif; font-size: 24px; color: var(--teal-dark); white-space: nowrap; }
+.hero--split .hero__actions { justify-content: flex-start; margin-bottom: 14px; }
+.hero__links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 28px; font-weight: 600; }
+.hero__links a { color: var(--teal-dark); }
+.callback { background: var(--teal-dark); color: #fff; }
+.callback__inner { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.callback h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(20px,2.5vw,28px); margin-bottom: 8px; }
+.hero--split .hero__stats { justify-content: flex-start; }
+.hero__card {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(var(--teal-rgb),.14);
+}
+.hero__card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.hero__card-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 20px; border-top: 1px solid var(--border); color: var(--dark); }
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1024px) {
   .hero { grid-template-columns: 1fr; }
+  .hero__grid { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; padding-bottom: 40px; }
+  .hero--split .hero__content { text-align: center; }
+  .hero--split .hero__actions, .hero--split .hero__stats { justify-content: center; }
+  .hero__card { max-width: 440px; width: 100%; margin: 0 auto; }
+  /* фото видно одразу, довгий опис — під кнопками */
+  .hero__grid { gap: 20px; padding-top: 20px; }
+  .hero__card { order: -1; }
+  .hero__card img { aspect-ratio: auto; height: 210px; object-fit: contain; }
+  .hero__card-caption { padding: 10px 16px; justify-content: center; font-size: 14px; }
+  .hero--split .hero__content { display: flex; flex-direction: column; align-items: center; }
+  .hero--split .hero__badge { display: none; }
+  .hero--split .hero__title { margin-bottom: 14px; }
+  .hero--split .hero__price { margin-bottom: 16px; }
+  .hero--split .hero__sub { order: 1; font-size: 16px; margin-bottom: 24px; }
+  .hero--split .hero__links { order: 2; justify-content: center; margin-bottom: 24px; }
+  .hero--split .hero__stats { order: 3; width: 100%; }
   .hero__image { display: none; }
   .hero__content { max-width: 100%; padding: 60px 24px; }
   .categories__grid { grid-template-columns: repeat(2, 1fr); }

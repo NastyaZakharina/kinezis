@@ -129,14 +129,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="theme-color" content="#00a896"/>
   <link rel="icon" href="logo.png" type="image/png" />
   <!-- Preload LCP image -->
-  <link rel="preload" as="image" href="images/towari/mtb_1-scaled.jpeg" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/towari/mtv-1-profil-40_40.jpg" fetchpriority="high" />
   <!-- Fonts: preconnect + async load to avoid render-blocking -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700&display=optional" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700&display=optional" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700&display=optional" /></noscript>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20270101" />
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -166,21 +166,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero hero--split">
   <div class="hero__bg"></div>
-  <div class="container hero__content">
-    <span class="hero__badge">Виробник в Україні</span>
-    <h1 class="hero__title">Обладнання для <em>реабілітації</em> та відновлення</h1>
-    <p class="hero__sub">Тренажери МТБ системи Бубновського для реабілітації хребта та відновлення після травм, масажні столи, реабілітаційні лавки — все для кінезітерапії вдома та в клініці.</p>
-    <div class="hero__actions">
-      <a href="catalog" class="btn btn--primary btn--lg">Обрати тренажер</a>
-      <a href="about" class="btn btn--outline btn--lg">Дізнатися більше</a>
-    </div>
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <span class="hero__badge">Виробник в Україні</span>
+      <h1 class="hero__title">Обладнання для <em>реабілітації</em> та відновлення</h1>
+      <p class="hero__sub">Тренажери МТБ системи Бубновського для реабілітації хребта та відновлення після травм, масажні столи, реабілітаційні лавки — все для кінезітерапії вдома та в клініці.</p>
+      <p class="hero__price">Тренажери МТБ <strong>від 18 500 грн</strong></p>
+      <div class="hero__actions">
+        <button type="button" class="btn btn--primary btn--lg" onclick="openLeadModal('Головна: замовити дзвінок')">Замовити дзвінок</button>
+        <a href="pidbir" class="btn btn--outline btn--lg">Підібрати тренажер</a>
+      </div>
+      <p class="hero__links"><a href="tel:+380992662688">+38 (099) 266-26-88</a><a href="catalog">Увесь каталог →</a></p>
     <div class="hero__stats">
       <div class="hero__stat"><strong>500+</strong><span>задоволених клієнтів</span></div>
       <div class="hero__stat"><strong>10+</strong><span>років на ринку</span></div>
       <div class="hero__stat"><strong>100%</strong><span>українське виробництво</span></div>
     </div>
+    </div>
+    <a href="products/mtv1-40" class="hero__card">
+      <img src="images/towari/mtv-1-profil-40_40.jpg" alt="Тренажер МТВ-1 (профіль 40×40) з одним блоком і стеком вантажів" width="1200" height="900" fetchpriority="high" />
+      <span class="hero__card-caption"><b>МТВ-1 (40×40)</b><span>стек 40 кг — 18 500 грн</span></span>
+    </a>
   </div>
 </section>
 
@@ -195,34 +203,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<!-- WHY US -->
-<section class="why section">
+<!-- FEATURED PRODUCTS -->
+<section class="featured section">
   <div class="container">
     <div class="section__head">
-      <span class="section__label">Чому обирають нас</span>
-      <h2 class="section__title">Якість, перевірена роками</h2>
+      <span class="section__label">Популярні товари</span>
+      <h2 class="section__title">Хіти продажів</h2>
+      <a href="catalog" class="section__more">Увесь каталог →</a>
     </div>
-    <div class="why__grid">
-      <div class="why__card">
-        <div class="why__icon">🏭</div>
-        <h3>Власне виробництво</h3>
-        <p>Виробляємо обладнання в Україні з якісних матеріалів, без посередників.</p>
-      </div>
-      <div class="why__card">
-        <div class="why__icon">🔬</div>
-        <h3>Наукова основа</h3>
-        <p>Тренажери МТБ розроблені за методикою доктора Бубновського для безпечної реабілітації.</p>
-      </div>
-      <div class="why__card">
-        <div class="why__icon">🏠</div>
-        <h3>Для дому і клініки</h3>
-        <p>Широкий вибір: від компактних тренажерів для спини вдома до професійного обладнання для реабілітаційних кабінетів.</p>
-      </div>
-      <div class="why__card">
-        <div class="why__icon">🤝</div>
-        <h3>Підтримка після покупки</h3>
-        <p>Наш фахівець у Telegram допоможе з налаштуванням та правильним використанням.</p>
-      </div>
+    <div class="products__grid" id="featuredGrid">
+      <!-- populated by JS -->
     </div>
   </div>
 </section>
@@ -299,20 +289,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- FEATURED PRODUCTS -->
-<section class="featured section">
-  <div class="container">
-    <div class="section__head">
-      <span class="section__label">Популярні товари</span>
-      <h2 class="section__title">Хіти продажів</h2>
-      <a href="catalog" class="section__more">Увесь каталог →</a>
-    </div>
-    <div class="products__grid" id="featuredGrid">
-      <!-- populated by JS -->
-    </div>
-  </div>
-</section>
-
 <!-- HOW IT WORKS -->
 <section class="how section section--tinted">
   <div class="container">
@@ -348,10 +324,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- CALLBACK -->
+<section class="callback section">
+  <div class="container callback__inner">
+    <div>
+      <h2>Замовте тренажер за один дзвінок</h2>
+      <p>Залиште номер: підберемо модель і стек вантажів, назвемо ціну з доставкою.</p>
+    </div>
+    <button type="button" class="btn btn--white btn--lg" onclick="openLeadModal('Головна: блок замовлення')">Передзвоніть мені</button>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why section">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__label">Чому обирають нас</span>
+      <h2 class="section__title">Якість, перевірена роками</h2>
+    </div>
+    <div class="why__grid">
+      <div class="why__card">
+        <div class="why__icon">🏭</div>
+        <h3>Власне виробництво</h3>
+        <p>Виробляємо обладнання в Україні з якісних матеріалів, без посередників.</p>
+      </div>
+      <div class="why__card">
+        <div class="why__icon">🔬</div>
+        <h3>Наукова основа</h3>
+        <p>Тренажери МТБ розроблені за методикою доктора Бубновського для безпечної реабілітації.</p>
+      </div>
+      <div class="why__card">
+        <div class="why__icon">🏠</div>
+        <h3>Для дому і клініки</h3>
+        <p>Широкий вибір: від компактних тренажерів для спини вдома до професійного обладнання для реабілітаційних кабінетів.</p>
+      </div>
+      <div class="why__card">
+        <div class="why__icon">🤝</div>
+        <h3>Підтримка після покупки</h3>
+        <p>Наш фахівець у Telegram допоможе з налаштуванням та правильним використанням.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- GOOGLE REVIEWS BANNER -->
 <section class="section" style="padding-top:0">
   <div class="container">
-    <div style="background:linear-gradient(135deg,#1a3a2a 0%,#2e7a4a 100%);border-radius:24px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
+    <div style="background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 100%);border-radius:24px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:20px">
         <div style="background:rgba(255,255,255,.15);border-radius:16px;padding:16px">
           <svg width="40" height="40" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
@@ -363,7 +382,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <a href="https://www.google.com.ua/maps/place/Kinezis/@51.5421094,31.4382758,17z/data=!3m1!4b1!4m6!3m5!1s0x46d53785515b7061:0xe4594fd29814a18!8m2!3d51.5421094!4d31.4408507!16s%2Fg%2F11z9gysrr_" target="_blank" rel="noopener"
-         style="background:#fff;color:#1a3a2a;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap">
+         style="background:#fff;color:var(--teal-dark);padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap">
         Читати відгуки на Google →
       </a>
     </div>
@@ -503,7 +522,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script src="data.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=20270101"></script>
 <script src="cart.js"></script><script src="lead-form.js"></script>
 <script type="module" src="auth.js"></script>
 </body>
