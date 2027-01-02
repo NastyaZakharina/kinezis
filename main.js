@@ -350,3 +350,11 @@ document.addEventListener('DOMContentLoaded', function() {
   document.body.appendChild(bar);
   document.body.classList.add('has-buybar');
 })();
+
+/* Рік у підвалі оновлюється сам (сторінки товарів теж) */
+(function () {
+  var year = new Date().getFullYear();
+  document.querySelectorAll('.footer__bottom span').forEach(function (el) {
+    if (!el.children.length) el.textContent = el.textContent.replace(/© \d{4}/, '© ' + year);
+  });
+})();
