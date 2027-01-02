@@ -977,61 +977,26 @@ ul { list-style: none; }
   transform: translateY(-3px);
 }
 
-/* Перший екран головної: текст і фото тренажера поруч */
-.hero__grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 48px;
-  align-items: center;
-  padding-top: 56px;
-  padding-bottom: 56px;
-}
-.hero--split .hero__content { max-width: none; margin: 0; padding: 0; text-align: left; }
-.hero--split .hero__title { font-size: clamp(1.8rem, 3.2vw, 2.7rem); }
-.hero--split .hero__sub { margin-bottom: 20px; }
-.hero__price { font-size: 18px; color: var(--dark); margin-bottom: 20px; }
-.hero__price strong { font-family: 'Unbounded', sans-serif; font-size: 24px; color: var(--teal-dark); white-space: nowrap; }
-.hero--split .hero__actions { justify-content: flex-start; margin-bottom: 14px; }
-.hero__links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 28px; font-weight: 600; }
-.hero__links a { color: var(--teal-dark); }
+/* Перший екран головної: два шляхи покупця */
+.paths { padding: 32px 0 40px; }
+.paths__title { font-family: 'Unbounded', sans-serif; font-size: clamp(22px, 3vw, 32px); text-align: center; color: var(--dark); margin-bottom: 24px; }
+.paths__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.paths__tile { min-height: 440px; border-radius: 24px; background-size: cover; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 28px; color: #fff; }
+.paths__tile--home { background-image: linear-gradient(rgba(20,32,32,0) 35%, rgba(20,32,32,.88)), url(images/uploads/img_0269.jpeg); background-position: center 55%; }
+.paths__tile--center { background-image: linear-gradient(rgba(20,32,32,0) 35%, rgba(20,32,32,.88)), url(images/uploads/ser10-19.jpg); background-position: center; }
+.paths__tile h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(18px, 2vw, 24px); color: #fff; margin-bottom: 6px; }
+.paths__tile p { font-size: 16px; margin-bottom: 16px; }
 .callback { background: var(--teal-dark); color: #fff; }
 .callback__inner { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
 .callback h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(20px,2.5vw,28px); margin-bottom: 8px; }
-.hero--split .hero__stats { justify-content: flex-start; }
-.hero__card {
-  display: block;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(var(--teal-rgb),.14);
-}
-.hero__card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
-.hero__card-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 20px; border-top: 1px solid var(--border); color: var(--dark); }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1024px) {
   .hero { grid-template-columns: 1fr; }
-  .hero__grid { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; padding-bottom: 40px; }
-  .hero--split .hero__content { text-align: center; }
-  .hero--split .hero__actions, .hero--split .hero__stats { justify-content: center; }
-  .hero__card { max-width: 440px; width: 100%; margin: 0 auto; }
-  /* фото видно одразу, довгий опис — під кнопками */
-  .hero__grid { gap: 20px; padding-top: 20px; }
-  .hero__card { order: -1; }
-  .hero__card img { aspect-ratio: auto; height: 210px; object-fit: contain; }
-  .hero__card-caption { padding: 10px 16px; justify-content: center; font-size: 14px; }
-  .hero--split .hero__content { display: flex; flex-direction: column; align-items: center; }
-  .hero--split .hero__badge { display: none; }
-  .hero--split .hero__title { margin-bottom: 14px; }
-  .hero--split .hero__price { margin-bottom: 16px; }
-  .hero--split .hero__sub { order: 1; font-size: 16px; margin-bottom: 24px; }
-  .hero--split .hero__links { order: 2; justify-content: center; margin-bottom: 24px; }
-  .hero--split .hero__stats { order: 3; width: 100%; }
+  .paths__grid { gap: 14px; }
+  .paths__tile { min-height: 340px; padding: 22px; }
   .hero__image { display: none; }
   .hero__content { max-width: 100%; padding: 60px 24px; }
   .categories__grid { grid-template-columns: repeat(2, 1fr); }
@@ -1061,6 +1026,18 @@ ul { list-style: none; }
   .footer__bottom .container span[style] { flex-wrap: wrap; justify-content: center; }
   .catalog-layout { grid-template-columns: 1fr; }
   .catalog-sidebar { position: static; }
+  .paths__grid { grid-template-columns: 1fr; }
+  .paths__tile { min-height: 300px; }
+  /* каталог на телефоні: категорії рядком, товари видно одразу */
+  .page-hero.page-hero--catalog { padding: 20px 0; }
+  .page-hero.page-hero--catalog h1 { font-size: 22px; margin-bottom: 0; }
+  .page-hero.page-hero--catalog p, .page-hero.page-hero--catalog nav { display: none !important; }
+  .catalog-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
+  .catalog-sidebar { min-width: 0; }
+  .catalog-sidebar .sidebar-box { display: flex; gap: 8px; overflow-x: auto; margin: 0; padding: 0 0 4px; border: 0; background: none; }
+  .catalog-sidebar .sidebar-box h3, .catalog-sidebar .sidebar-box + .sidebar-box, .catalog-sidebar .filter-count { display: none; }
+  .catalog-sidebar .filter-btn { width: auto; flex: 0 0 auto; white-space: nowrap; margin: 0; border: 1px solid var(--border); border-radius: 50px; background: #fff; }
+  .catalog-sidebar .filter-btn.active { background: var(--teal); }
   .cta-banner__inner { flex-direction: column; text-align: center; }
   .product-info__actions { flex-direction: column; }
   .product-info__actions .btn { width: 100%; justify-content: center; }

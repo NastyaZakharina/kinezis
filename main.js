@@ -316,3 +316,37 @@ document.addEventListener('DOMContentLoaded', function() {
     if (m && map[m[1]]) a.setAttribute('href', map[m[1]]);
   });
 })();
+
+/* Нижня панель на телефоні: «Подзвонити» і «Замовити» завжди під рукою.
+   Стилі тут, щоб панель не залежала від кешу style.css. */
+(function () {
+  if (/^\/(admin|cabinet|login|thank-you)(\.html)?\/?$/.test(location.pathname)) return;
+
+  var style = document.createElement('style');
+  style.textContent = '.buybar{display:none}' +
+    '@media (max-width:768px){' +
+    '.buybar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:450;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dde8e8;box-shadow:0 -4px 16px rgba(0,0,0,.08)}' +
+    '.buybar .btn{flex:1;justify-content:center;padding:12px}' +
+    'body.has-buybar{padding-bottom:calc(70px + env(safe-area-inset-bottom))}' +
+    'body.has-buybar .promo-banner{bottom:calc(82px + env(safe-area-inset-bottom))}' +
+    '}';
+  document.head.appendChild(style);
+
+  function order() {
+    var title = /^\/products\//.test(location.pathname) && document.querySelector('h1');
+    var name = title ? title.textContent.trim() : 'Замовлення з нижньої панелі: ' + location.pathname;
+    if (window.openLeadModal) return window.openLeadModal(name);
+    var script = document.createElement('script'); // на сторінках блогу форма ще не підключена
+    script.src = '/lead-form.js';
+    script.onload = function () { window.openLeadModal(name); };
+    document.head.appendChild(script);
+  }
+
+  var bar = document.createElement('div');
+  bar.className = 'buybar';
+  bar.innerHTML = '<a class="btn btn--outline" href="tel:+380992662688">Подзвонити</a>' +
+    '<button type="button" class="btn btn--primary">Замовити</button>';
+  bar.querySelector('button').addEventListener('click', order);
+  document.body.appendChild(bar);
+  document.body.classList.add('has-buybar');
+})();
